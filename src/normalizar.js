@@ -11,7 +11,10 @@ function normalizar(id, asunto, notaInterna, estado) {
 }
 
 export function normalizarHistorico(ticket) {
-  return normalizar(ticket.folio, ticket.titulo, ticket.observacion, ticket.situacion);
+  const { notaInterna, ...campos } = normalizar(
+    ticket.folio, ticket.titulo, ticket.observacion, ticket.situacion,
+  );
+  return { ...campos, contexto: notaInterna };
 }
 
 export function normalizarNuevo(ticket) {
